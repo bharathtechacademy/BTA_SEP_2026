@@ -11,6 +11,7 @@
 4. **Excel** - `npm install excel xlsx` - To read and work with Excel sheets 
 5. **PDF** - `npm install pdf-parse-new` - To read and work with PDF files 
 6. **Cucumber** - `npm install @cucumber/cucumber` - To set up the Cucumber BDD framework and to integrate feature files with background step definition code 
+7. **tsx** - `npm install --save-dev tsx` to run each and every feature file's respective step definition by using the TypeScript compiler 
 
 ## 3. Update the global configurations at the project level within the package.json and tsconfig.json files. 
 * package.json => "type": "module" //To import data or methods from one file to another file 

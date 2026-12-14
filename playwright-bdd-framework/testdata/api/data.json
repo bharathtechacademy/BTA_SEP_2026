@@ -1,49 +1,23 @@
 {
     "duplicateRepo":{
-        "requestType":"post",
-        "endpoint":"/user/repos",
         "payload":{
-            "name":"playwright-repo",
-            "description":"duplicate-repo",
+            "name":"{{repo_name}}",
+            "description":"sample-repo",
             "private": true
-        },
-        "expStatusCode":422,
-        "expStatusMessage":"Unprocessable Entity",
-        "expErrorMessage":"name already exists on this account",
-        "expErrorMsgType":"string"
+        }
     },   
      "validRepo":{
-        "requestType":"post",
-        "endpoint":"/user/repos",
         "payload":{
-            "name":"playwright-repo-valid",
+            "name":"{{repo_name}}",
             "description":"valid-repo",
             "private": true
-        },
-        "expStatusCode":201,
-        "expStatusMessage":"Created",
-        "expRepoName":"playwright-repo-valid",
-        "expRepoNameType":"string"
-    },   
-     "getRepo":{
-        "requestType":"get",
-        "endpoint":"/repos/bharathtechacademy05/playwright-repo-valid",
-        "expStatusCode":200,
-        "expStatusMessage":"OK",
-        "expRepoName":"playwright-repo-valid",
-        "expRepoNameType":"string"
-    },   
+        }
+    },          
      "updateRepo":{
-        "requestType":"patch",
-        "endpoint":"/repos/bharathtechacademy05/playwright-repo-valid",
         "payload":{
-            "description":"updated-repo",
+            "description":"{{updated_repo_name}}",
             "private": false
-        },
-        "expStatusCode":200,
-        "expStatusMessage":"OK",
-        "expRepoDescription":"updated-repo",
-        "expRepoDescriptionType":"string"
+        }
     },   
      "deleteRepo":{
         "requestType":"delete",

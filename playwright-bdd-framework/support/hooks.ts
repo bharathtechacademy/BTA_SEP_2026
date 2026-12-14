@@ -1,5 +1,5 @@
 import { Browser, BrowserContext, Page, chromium } from '@playwright/test';
-import { BeforeAll, AfterAll, Before, After } from '@cucumber/cucumber';
+import { BeforeAll, AfterAll, Before, After , setDefaultTimeout} from '@cucumber/cucumber';
 
 import { CookiesPageSteps } from '../page-objects/page-steps/cookies-page-steps';
 import { LoginPageSteps } from '../page-objects/page-steps/login-page-steps';
@@ -9,6 +9,7 @@ export let cookiesPage: CookiesPageSteps;
 export let loginPage: LoginPageSteps;
 export let homePage: HomePageSteps;
 
+setDefaultTimeout(90*1000);
 
 //Declare the variables to store browser engine, browser context, and page details. 
 let browser: Browser;
@@ -19,7 +20,6 @@ let page: Page;
 BeforeAll(async () => {
     browser = await chromium.launch({ headless: false });
 });
-
 
 //Function to close the browser engine after executing all the scenarios 
 AfterAll(async () => {

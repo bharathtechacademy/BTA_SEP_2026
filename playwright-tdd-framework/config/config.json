@@ -16,6 +16,14 @@
         "password": "mypassword"
     },
     "ai":{  
-        "api_key": "your_api_key_here"
+        "ollama" :{
+            "base_url": "http://localhost:11434",
+            "endpoint": "/api/generate",
+            "payload": {
+                "model": "{{model_name}}",
+                "prompt": "{{prompt}}",
+                "stream": false
+            }            
+        }
     }
 }

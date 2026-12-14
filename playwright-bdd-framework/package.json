@@ -3,14 +3,21 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "npx cucumber-js features/**/*.feature",
+    "login": "npx cucumber-js features/ui/login-page.feature",
+    "regression": "npx cucumber-js --tags \"@regression\"",
+    "api": "npx cucumber-js features/api",
+    "load-test": "npx cucumber-js features/load"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15"
   },
   "dependencies": {
     "@cucumber/cucumber": "^12.9.0",

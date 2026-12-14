@@ -20,8 +20,11 @@ export class APICommons {
 
     //Common method to send the API request to get the response 
     async getResponse(requestType: string, endPoint: string, requestBody?: any) {
-
-        switch (requestType.toLowerCase()) {
+        if (!this.requestContext) {
+            await this.intializeRequestContext();
+        }
+        requestType = requestType.toLowerCase();
+        switch (requestType) {
 
             case 'get':
                 this.response = await this.requestContext.get(endPoint);
@@ -49,7 +52,7 @@ export class APICommons {
         }
 
         //Wait for 2 seconds and print the response body within the console. 
-        await new Promise(resolve => setTimeout(resolve,4000));
+        await new Promise(resolve => setTimeout(resolve,2000));
         if(requestType!=='delete'){
             console.log(await this.response.json());
         }
@@ -69,9 +72,7 @@ export class APICommons {
 
     //Common method to validate the key and expected value within the response body 
     async validateResponseBody(key: string, expectedValue: string) {
-        const responseBody = await this.response.json();
-        const actualValue = await responseBody[key];
-        expect(actualValue).toBe(expectedValue);
+        await this.validateResponse(key, expectedValue);
     }
 
     //Common method to validate the key and expected value within the response body 

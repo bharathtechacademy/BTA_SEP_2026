@@ -1,0 +1,50 @@
+{
+  "HTTP Request (Request to update the GitHub repository details)" : {
+    "transaction" : "HTTP Request (Request to update the GitHub repository details)",
+    "sampleCount" : 200,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 700.025,
+    "medianResTime" : 648.0,
+    "minResTime" : 547.0,
+    "maxResTime" : 1301.0,
+    "pct1ResTime" : 912.5,
+    "pct2ResTime" : 1097.9,
+    "pct3ResTime" : 1283.96,
+    "throughput" : 17.706949977866312,
+    "receivedKBytesPerSec" : 149.72315598716247,
+    "sentKBytesPerSec" : 7.3490759185480306
+  },
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 400,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 559.7899999999997,
+    "medianResTime" : 555.0,
+    "minResTime" : 363.0,
+    "maxResTime" : 1301.0,
+    "pct1ResTime" : 793.7,
+    "pct2ResTime" : 912.75,
+    "pct3ResTime" : 1266.99,
+    "throughput" : 34.21142661648991,
+    "receivedKBytesPerSec" : 290.4814055550804,
+    "sentKBytesPerSec" : 12.12768345877523
+  },
+  "HTTP Request (Request to get the GitHub repository details)" : {
+    "transaction" : "HTTP Request (Request to get the GitHub repository details)",
+    "sampleCount" : 200,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 419.55499999999984,
+    "medianResTime" : 409.0,
+    "minResTime" : 363.0,
+    "maxResTime" : 851.0,
+    "pct1ResTime" : 448.0,
+    "pct2ResTime" : 461.0,
+    "pct3ResTime" : 833.99,
+    "throughput" : 19.210450485063873,
+    "receivedKBytesPerSec" : 163.78691258044375,
+    "sentKBytesPerSec" : 5.6468218710978775
+  }
+}

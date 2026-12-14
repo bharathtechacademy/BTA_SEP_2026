@@ -11,6 +11,11 @@ Then('The cookies page should be displayed', async function () {
     await cookiesPage.verifyCookiesPopupIsDisplayed();
 });
 
+//And The consent message should be visible in the cookies pop-up
+Then('The consent message should be visible in the cookies pop-up', async function (expContent: string) {
+    await cookiesPage.verifyCookiesPopupContent(expContent);
+});
+
 //And The cookies page logos should be visible
 Then('The cookies page logos should be visible', async function () {
     await cookiesPage.verifyCookiesPopupLogosAreDisplayed();

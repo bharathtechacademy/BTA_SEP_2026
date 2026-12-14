@@ -5,8 +5,8 @@
     },
     "api": {
         "base_url": "https://api.github.com",
-        "owner":"bharathtechacademy05",
-        "token":"Bearer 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"
+        "owner":"bharathtechacademy42",
+        "token":"Bearer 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"
     },
     "db": {
         "host": "localhost",

@@ -34,6 +34,7 @@ Feature: Cookies feature in Creatio CRM application
         When User clicks on the show Details link
         Then Cookies pop-up should be displayed in the expanded view
 
+    @regression
     Scenario: Verify the cookies pop-up is closed affter clicking on selection button
         Given Launch the Creatio CRM application
         Then The cookies page should be displayed

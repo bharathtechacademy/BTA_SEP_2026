@@ -163,6 +163,9 @@ export class WebCommons {
     async getCurrentURL(){
         return this.page.url();
     }
+
+    // Common method to get the page title
+   
     
 
 }

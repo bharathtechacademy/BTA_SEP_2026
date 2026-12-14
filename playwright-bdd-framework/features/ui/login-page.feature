@@ -9,6 +9,7 @@ Feature: Login feature in Creatio CRM application
         Then The cookies pop-up should be closed
         And The login page should be displayed
 
+    @regression
     Scenario Outline: Verify the login functionality with "<scenario>" credentials
         Given Launch the Creatio CRM application
         Then The cookies page should be displayed
