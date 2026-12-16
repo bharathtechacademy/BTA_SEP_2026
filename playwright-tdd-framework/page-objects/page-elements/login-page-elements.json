@@ -1,5 +1,6 @@
 {
     "loginPageHeader": "span.form-title",
+    "pageBody":"body",
     "businessEmailTextBox":"input[aria-label='Business email']",
     "forgotPasswordLink":"a.forgot-password-link",
     "forgotPasswordConfirmationMsg":"//span[text()='Almost done!']",

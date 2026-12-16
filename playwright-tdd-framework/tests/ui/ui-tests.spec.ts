@@ -138,5 +138,56 @@ test.describe('UI Tests', () => {
     await loginPage.verifyForgotPasswordConfirmationMessageIsDisplayed();
   });
 
+  //Azure 33: Verify both required login fields are blank.
+  test('Azure 33 - Verify both required login fields are blank', async () => {
+    const testdata = data['Azure 33 - Verify both required login fields are blank'];
+    await loginPage.launchApplication();
+    await cookiesPage.verifyCookiesPopupIsDisplayed();
+    await cookiesPage.clickOnSelectionButton(testdata.buttonName);
+    await cookiesPage.verifyCookiesPopupIsClosed();
+    await loginPage.verifyLoginPageIsLaunchedSuccessfully();
+    await loginPage.verifyBusinessEmailIsBlank();
+    await loginPage.verifyPasswordIsBlank();
+    await loginPage.clickOnLoginButton();
+    await loginPage.verifyBusinessEmailRequiredValidationIsDisplayed();
+    await loginPage.verifyPasswordRequiredValidationIsDisplayed();
+    await loginPage.verifyLoginPageIsLaunchedSuccessfully();
+  });
+
+  //Azure 34: Verify submission with a blank Business Email.
+  test('Azure 34 - Verify submission with a blank Business Email', async () => {
+    const testdata = data['Azure 34 - Verify submission with a blank Business Email'];
+    await loginPage.launchApplication();
+    await cookiesPage.verifyCookiesPopupIsDisplayed();
+    await cookiesPage.clickOnSelectionButton(testdata.buttonName);
+    await cookiesPage.verifyCookiesPopupIsClosed();
+    await loginPage.verifyLoginPageIsLaunchedSuccessfully();
+    await loginPage.enterCredentials('', testdata.password);
+    await loginPage.verifyBusinessEmailIsBlank();
+    await loginPage.verifyPasswordIsMasked();
+    await loginPage.clickOnLoginButton();
+    await loginPage.verifyBusinessEmailRequiredValidationIsDisplayed();
+    await loginPage.verifyPasswordIsMasked();
+    await loginPage.verifyPasswordIsNotExposedInPage(testdata.password);
+    await loginPage.verifyLoginPageIsLaunchedSuccessfully();
+  });
+
+  //Azure 35: Verify submission with a blank Password.
+  test('Azure 35 - Verify submission with a blank Password', async () => {
+    const testdata = data['Azure 35 - Verify submission with a blank Password'];
+    await loginPage.launchApplication();
+    await cookiesPage.verifyCookiesPopupIsDisplayed();
+    await cookiesPage.clickOnSelectionButton(testdata.buttonName);
+    await cookiesPage.verifyCookiesPopupIsClosed();
+    await loginPage.verifyLoginPageIsLaunchedSuccessfully();
+    await loginPage.enterCredentials(testdata.username, '');
+    await loginPage.verifyBusinessEmailHasNoValidationError();
+    await loginPage.verifyPasswordIsBlank();
+    await loginPage.clickOnLoginButton();
+    await loginPage.verifyBusinessEmailHasNoValidationError();
+    await loginPage.verifyPasswordRequiredValidationIsDisplayed();
+    await loginPage.verifyLoginPageIsLaunchedSuccessfully();
+  });
+
 });
 

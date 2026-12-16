@@ -25,7 +25,7 @@ export class LoginPageSteps {
     //Method to enter credentials With password as an optional parameter 
     async enterCredentials(username: string, password?: string){
         await this.web.enterText(loginPageElements.businessEmailTextBox, username);
-        if(password){
+        if(password !== undefined){
             await this.web.enterText(loginPageElements.passwordTextBox, password);
         }
     }
@@ -38,6 +38,48 @@ export class LoginPageSteps {
     // Method to verify login error message is displayed 
     async verifyLoginErrorMessageIsDisplayed(){
         await this.web.elementIsVisible(loginPageElements.loginErrorMessage);
+    }
+
+    // Method to verify the Business Email field is blank
+    async verifyBusinessEmailIsBlank(){
+        const value = await this.web.getInputValue(loginPageElements.businessEmailTextBox);
+        await this.web.compareValues(value, "");
+    }
+
+    // Method to verify the Password field is blank
+    async verifyPasswordIsBlank(){
+        const value = await this.web.getInputValue(loginPageElements.passwordTextBox);
+        await this.web.compareValues(value, "");
+    }
+
+    // Method to verify required-field validation for the Business Email field
+    async verifyBusinessEmailRequiredValidationIsDisplayed(){
+        const ariaInvalid = await this.web.getAttribute(loginPageElements.businessEmailTextBox, "aria-invalid");
+        await this.web.compareValues(ariaInvalid, "true");
+    }
+
+    // Method to verify required-field validation for the Password field
+    async verifyPasswordRequiredValidationIsDisplayed(){
+        const ariaInvalid = await this.web.getAttribute(loginPageElements.passwordTextBox, "aria-invalid");
+        await this.web.compareValues(ariaInvalid, "true");
+    }
+
+    // Method to verify the Business Email field has no validation error
+    async verifyBusinessEmailHasNoValidationError(){
+        const ariaInvalid = await this.web.getAttribute(loginPageElements.businessEmailTextBox, "aria-invalid");
+        await this.web.compareValues(ariaInvalid, "false");
+    }
+
+    // Method to verify the Password field is masked
+    async verifyPasswordIsMasked(){
+        const inputType = await this.web.getAttribute(loginPageElements.passwordTextBox, "type");
+        await this.web.compareValues(inputType, "password");
+    }
+
+    // Method to verify a password value is not exposed in page text
+    async verifyPasswordIsNotExposedInPage(password: string){
+        const pageText = await this.web.getText(loginPageElements.pageBody);
+        expect(pageText).not.toContain(password);
     }
 
     // Method to verify social media login options displayed on the login page 

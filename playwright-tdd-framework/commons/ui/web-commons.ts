@@ -33,6 +33,12 @@ export class WebCommons {
         await element.fill(text);
     }
 
+    // Common method to get the current value of an input element
+    async getInputValue(locator:string){
+        const element = await this.element(locator);
+        return await element.inputValue();
+    }
+
     // Common method to scroll to the web element 
     async scrollToElement(locator:string){
         const element = await this.element(locator);

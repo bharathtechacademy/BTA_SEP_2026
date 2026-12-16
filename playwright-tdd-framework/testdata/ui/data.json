@@ -21,5 +21,16 @@
     "Verify forgot password feature": {
         "buttonName": "allow all",
         "username": "bharattechacademy5@outlook.com"
+    },
+    "Azure 33 - Verify both required login fields are blank": {
+        "buttonName": "allow all"
+    },
+    "Azure 34 - Verify submission with a blank Business Email": {
+        "buttonName": "allow all",
+        "password": "AutomationPassword123!"
+    },
+    "Azure 35 - Verify submission with a blank Password": {
+        "buttonName": "allow all",
+        "username": "valid.email@example.com"
     }
 }

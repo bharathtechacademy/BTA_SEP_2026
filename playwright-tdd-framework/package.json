@@ -8,7 +8,8 @@
     "debug": "npx playwright test --project=chromium --headed --debug",
     "api" :"npx playwright test tests/api --project=chromium",
     "load" :"npx playwright test tests/load --project=chromium",
-    "ai" :"npx playwright test tests/ai --project=chromium"
+    "ai" :"npx playwright test tests/ai --project=chromium",
+    "azure:execute": "node .github/agents/azure-test-execution-runner.js"
   },
   "keywords": [],
   "author": "",
